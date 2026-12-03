@@ -20,6 +20,8 @@ class Outtake: Mechanism {
         @JvmField var targetRps = 0.0
         @JvmField var targetShootRps = 55.0
         @JvmField var targetFloatRps = 10.0
+
+        @JvmField var hoodAngle = 0.0
     }
     private val motor = NextMotor("shooter",  anglePerCount = (2.0 * Math.PI / (28.0)).radians)
 
@@ -37,6 +39,14 @@ class Outtake: Mechanism {
 
     fun float() = infinite {
         targetRps = targetFloatRps
+    }
+
+    fun testHood() = instant {
+        hoodAngle = 0.0
+    }
+
+    fun resetHood() = instant {
+        hoodAngle = 0.5
     }
 
     fun stop() = instant {
@@ -60,5 +70,6 @@ class Outtake: Mechanism {
             kA = kAShooter
             kV = kVShooter
         }
+        hoodServo.position = hoodAngle
     }
 }

@@ -23,5 +23,12 @@ class Teleop1(val robot: Robot): NextOpMode(robot) {
 
     override fun start() {
         robot.chasis.follower.setPose(startingPose)
+        coDriver.a.whileTrue(robot.outtake.testHood())
+        coDriver.a.whileFalse(robot.outtake.resetHood())
+    }
+
+    override fun periodic() {
+        panelsTelemetry.addData("shooter target", robot.outtake.getTargetSpeed())
+        panelsTelemetry.addData("shooter current", robot.outtake.getCurrentSpeed())
     }
 }

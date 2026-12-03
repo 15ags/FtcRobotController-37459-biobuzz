@@ -27,12 +27,12 @@ class TestAuto1(val robot: Robot) : NextOpMode(robot) {
     private val point4Start = poseFactory.of(128.0, 72.0, 180.0)
     private val point4 = poseFactory.of(56.0, 8.0, 90.0)
     private val point4Control1 = poseFactory.of(132.2208, 8.742, 0.0)
+
     init {
         Scheduler.reset()
         robot.chasis.isAuto = true
         robot.chasis.follower = Constants.create(hardwareMap)
     }
-
     fun path1(): Path = Paths.curve(start, path1Control1, path1).linear(start, path1)
 
     fun path2(): Path = Paths.curve(point2Start, point2Control1, point2).linear(point2Start, point2)
