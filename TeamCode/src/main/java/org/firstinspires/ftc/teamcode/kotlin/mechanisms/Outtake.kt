@@ -4,6 +4,8 @@ import com.bylazar.configurables.annotations.Configurable
 import dev.nextftc.hardware.actuators.NextMotor
 import dev.nextftc.hardware.actuators.NextServo
 import dev.nextftc.robot.Mechanism
+import dev.nextftc.units.Amperes
+import dev.nextftc.units.Rotations
 import dev.nextftc.units.RotationsPerSecond
 import dev.nextftc.units.radians
 import dev.nextftc.units.rotationsPerSecond

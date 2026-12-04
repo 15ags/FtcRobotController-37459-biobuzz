@@ -5,7 +5,12 @@ import com.pedropathing.follower.ManualDrive
 import com.pedropathing.ivy.Command
 import com.pedropathing.math.Pose
 import com.qualcomm.robotcore.hardware.Gamepad
+import com.sun.tools.javac.jvm.Target
 import dev.nextftc.robot.Mechanism
+import kotlin.math.atan2
+import kotlin.math.cos
+import kotlin.math.hypot
+import kotlin.math.sin
 
 class Chasis : Mechanism {
     lateinit var follower: Follower
@@ -49,4 +54,17 @@ class Chasis : Mechanism {
     fun holdPose(pose: Pose): Command = infinite {
         follower.hold(pose)
     }.setEnd { follower.stop() }
+
+    fun getTargetDistance(target: Pose): Double {
+        return hypot(follower.pose().x() - target.x(), follower.pose().y() - target.y())
+    }
+
+    fun getTurretAngle(target: Pose): Double {
+        val dx = target.x() - follower.pose().x()
+        val dy = target.y() - follower.pose().y()
+        val bearing = atan2(dy, dx)
+        val raw = bearing - follower.pose().heading()
+        val relative = atan2(sin(raw), cos(raw))
+        return relative
+    }
 }
