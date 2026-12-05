@@ -14,7 +14,7 @@ class Teleop1(val robot: Robot): NextOpMode(robot) {
     val driver = CommandGamepad(gamepad1)
     val coDriver = CommandGamepad(gamepad2)
     val panelsTelemetry = PanelsTelemetry.telemetry
-    val startingPose = Pose(56.0,8.0,90.0)
+    val startingPose = Pose(56.0,8.0,0.0)
 
     init {
         robot.chasis.gamepad = gamepad1

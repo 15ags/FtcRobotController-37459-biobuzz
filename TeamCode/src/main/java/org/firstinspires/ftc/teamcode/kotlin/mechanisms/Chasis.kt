@@ -19,7 +19,7 @@ class Chasis : Mechanism {
     var gamepad: Gamepad? = null
     var target: Target? = null
 
-    private val headingController = Controller.pid(1.5, 0.0, 0.0)
+    private val headingController = Controller.proportional(2.1299655283489667)
 
     override val defaultCommand: Command
         get() {
