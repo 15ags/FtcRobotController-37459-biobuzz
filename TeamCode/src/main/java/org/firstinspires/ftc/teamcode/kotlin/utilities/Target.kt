@@ -1,8 +1,10 @@
 package org.firstinspires.ftc.teamcode.kotlin.utilities
 
-enum class Target {
-    RED_1,
-    RED_2,
-    BLUE_1,
-    BLUE_2,
+import com.pedropathing.math.Pose
+
+enum class Target(val pose: Pose) {
+    RED_1(Pose(58.0, 51.0)),
+    RED_2(Pose(58.0, 90.0)),
+    BLUE_1(Pose(84.0, 51.0)),
+    BLUE_2(Pose(84.0, 90.0)),
 }
