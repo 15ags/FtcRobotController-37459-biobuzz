@@ -25,7 +25,10 @@ class Outtake: Mechanism {
 
         @JvmField var hoodAngle = 0.0
     }
-    private val motor = NextMotor("shooter",  anglePerCount = (2.0 * Math.PI / (28.0)).radians)
+    private val motor = NextMotor("shooter",  anglePerCount = (2.0 * Math.PI / (28.0)).radians).apply { direction = NextMotor.Direction.REVERSE }
+    private val followerMotor = NextMotor("shooter2", anglePerCount = (2.0 * Math.PI / (28.0)).radians).apply {
+        follow(motor)
+    }
 
     private val hoodServo = NextServo(name = "hood")
 
@@ -72,6 +75,8 @@ class Outtake: Mechanism {
             kA = kAShooter
             kV = kVShooter
         }
+        motor.direction = NextMotor.Direction.REVERSE
+        followerMotor.direction = NextMotor.Direction.FORWARD
         hoodServo.position = hoodAngle
     }
 }
